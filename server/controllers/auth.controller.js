@@ -23,7 +23,13 @@ const login = async (req, res) => {
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) return res.send({ status: "error", error: "Invalid Credentials" });
     const token = jwt.sign({ email }, process.env.secretCode);
-    res.cookie("email", token, { httpOnly: true, secure: true, sameSite: "none", maxAge: 24 * 60 * 60 * 1000 });
+    const isProd = process.env.NODE_ENV === "production";
+    res.cookie("email", token, {
+      httpOnly: true,
+      secure: isProd,
+      sameSite: isProd ? "none" : "lax",
+      maxAge: 24 * 60 * 60 * 1000,
+    });
     return res.send({ status: "ok" });
   } catch (e) {
     return res.send({ status: "error", error: "Network Issues" });

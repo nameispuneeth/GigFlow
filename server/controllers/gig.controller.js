@@ -4,14 +4,17 @@ const Gig = require("../models/gigs.model");
 const createGig = async (req, res) => {
   const { title, desc, budget } = req.body;
   const email = req.user.email;
+  if (!title?.trim() || !desc?.trim() || Number(budget) <= 0 || Number.isNaN(Number(budget))) {
+    return res.status(400).json({ status: "error", error: "Valid title, description, and positive budget are required" });
+  }
   try {
     const user = await User.findOne({ email });
-    const gig = await Gig.create({ title, description: desc, budget, postedBy: user.email });
+    const gig = await Gig.create({ title: title.trim(), description: desc.trim(), budget: Number(budget), postedBy: user.email });
     user.gigs.push(gig._id);
     await user.save();
-    return res.send({ status: "ok" });
+    return res.status(201).json({ status: "ok" });
   } catch (e) {
-    return res.send({ status: "error" });
+    return res.status(500).json({ status: "error", error: "Network Issues" });
   }
 };
 
