@@ -5,6 +5,7 @@ const cookieParser = require("cookie-parser");
 
 dotenv.config();
 const connectDB = require("./config/db");
+const authRoutes = require("./routes/auth.routes");
 
 const app = express();
 const port = process.env.PORT || 8000;
@@ -13,6 +14,8 @@ app.use(cors({ origin: ["http://localhost:5173"], credentials: true }));
 app.use(cookieParser());
 app.use(express.json());
 connectDB();
+
+app.use("/api", authRoutes);
 
 app.get("/", (req, res) => {
   res.send("GigFlow API");
