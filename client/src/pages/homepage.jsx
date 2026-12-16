@@ -15,7 +15,9 @@ export default function HomePage() {
       <h1 className="text-3xl font-bold">Welcome to GigFlow</h1>
       <div className="flex gap-4">
         <button onClick={() => navigate("/gig")} className="bg-black text-white px-5 py-2 rounded">Post a Gig</button>
+        <button onClick={() => navigate("/bid")} className="bg-black text-white px-5 py-2 rounded">Browse Gigs</button>
         <button onClick={() => navigate("/mygigs")} className="bg-white border px-5 py-2 rounded">My Gigs</button>
+        <button onClick={() => navigate("/mybids")} className="bg-white border px-5 py-2 rounded">My Bids</button>
       </div>
     </div>
   );

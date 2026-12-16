@@ -7,6 +7,8 @@ import Register from "./auth/register";
 import HomePage from "./pages/homepage";
 import Gig from "./pages/gig";
 import MyGigs from "./pages/MyGigs";
+import Bid from "./pages/bid";
+import MyBids from "./pages/MyBids";
 
 export default function App() {
   return (
@@ -17,6 +19,8 @@ export default function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/gig" element={<Gig />} />
         <Route path="/mygigs" element={<MyGigs />} />
+        <Route path="/bid" element={<Bid />} />
+        <Route path="/mybids" element={<MyBids />} />
       </Routes>
       <ToastContainer position="top-right" />
     </BrowserRouter>

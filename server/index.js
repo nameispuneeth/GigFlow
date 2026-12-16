@@ -7,6 +7,7 @@ dotenv.config();
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/auth.routes");
 const gigRoutes = require("./routes/gig.routes");
+const bidRoutes = require("./routes/bid.routes");
 
 const app = express();
 const port = process.env.PORT || 8000;
@@ -18,6 +19,7 @@ connectDB();
 
 app.use("/api", authRoutes);
 app.use("/api", gigRoutes);
+app.use("/api", bidRoutes);
 
 app.get("/", (req, res) => {
   res.send("GigFlow API");
