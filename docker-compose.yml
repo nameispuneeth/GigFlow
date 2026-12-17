@@ -1,0 +1,39 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: gigflow-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  server:
+    build: ./server
+    container_name: gigflow-server
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: 8000
+      NODE_ENV: development
+      mongodbURI: mongodb://mongo:27017/gigflow
+      secretCode: ${secretCode:-dev_secret_key}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    depends_on:
+      - mongo
+
+  client:
+    build: ./client
+    container_name: gigflow-client
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_APP_API_BACKEND_URL: http://localhost:8000
+      VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
+    depends_on:
+      - server
+
+volumes:
+  mongo_data:
