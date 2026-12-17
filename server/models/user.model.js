@@ -4,7 +4,9 @@ const user = new mongoose.Schema(
   {
     name: { type: String, required: true },
     email: { type: String, required: true, unique: true },
-    password: { type: String, required: true },
+    password: { type: String, required: false },
+    authProvider: { type: String, enum: ["local", "google"], default: "local" },
+    avatar: { type: String, default: "" },
     bio: { type: String, default: "" },
     skills: { type: [String], default: [] },
     clientRating: { type: Number, default: 0 },
