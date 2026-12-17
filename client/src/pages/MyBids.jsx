@@ -113,7 +113,7 @@ export default function MyBids() {
 
   const getBadge = (item) => {
     const status = item.status || (item.assigned ? "accepted" : "pending");
-    if (status === "offered") return { text: "Offer Received", cls: "bg-[#eef1ff] text-[#3050e0]" };
+    if (status === "offered") return { text: "Offer Received", cls: "bg-indigo-50 text-indigo-700" };
     if (status === "accepted") {
       if (item.gig?.status === "completed") return { text: "Completed", cls: "bg-emerald-50 text-emerald-700" };
       if (item.gig?.status === "submitted") return { text: "Submitted", cls: "bg-sky-50 text-sky-700" };
@@ -130,14 +130,14 @@ export default function MyBids() {
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
         <div className="flex items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-[#0f1530]">My Bids</h1>
-            <p className="text-[#5b6178] text-sm mt-1">
+            <h1 className="text-3xl font-bold text-slate-900">My Bids</h1>
+            <p className="text-slate-600 text-sm mt-1">
               Track proposals, respond to offers, and submit deliverables.
             </p>
           </div>
           <button
             onClick={() => navigate("/bid")}
-            className="bg-[#3050e0] hover:bg-[#2541c4] text-white text-sm font-semibold px-5 py-2.5 rounded-full transition shadow-sm"
+            className="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-sm"
           >
             Browse Gigs
           </button>
@@ -145,18 +145,18 @@ export default function MyBids() {
 
         {loading ? (
           <div className="flex justify-center py-20">
-            <span className="w-10 h-10 border-4 border-[#3050e0] border-t-transparent rounded-full animate-spin" />
+            <span className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
           </div>
         ) : data.length === 0 ? (
-          <div className="bg-white border border-[#e1e5f6] rounded-3xl p-12 text-center">
-            <FileText className="w-10 h-10 text-[#5b6178] mx-auto mb-3" />
-            <h3 className="text-lg font-semibold text-[#0f1530]">No bids placed yet</h3>
-            <p className="text-sm text-[#5b6178] mt-1 mb-5">
+          <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center">
+            <FileText className="w-10 h-10 text-slate-400 mx-auto mb-3" />
+            <h3 className="text-lg font-semibold text-slate-800">No bids placed yet</h3>
+            <p className="text-sm text-slate-500 mt-1 mb-5">
               Explore open gigs and submit your first proposal.
             </p>
             <button
               onClick={() => navigate("/bid")}
-              className="bg-[#3050e0] hover:bg-[#2541c4] text-white text-sm font-semibold px-5 py-2.5 rounded-full transition"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition"
             >
               Browse Open Gigs
             </button>
@@ -168,47 +168,47 @@ export default function MyBids() {
               return (
                 <div
                   key={item._id}
-                  className="bg-white rounded-3xl border border-[#e1e5f6] p-6 shadow-sm flex flex-col justify-between"
+                  className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2 mb-2">
-                      <h2 className="text-lg font-bold text-[#0f1530]">{item.gig?.title}</h2>
+                      <h2 className="text-lg font-bold text-slate-900">{item.gig?.title}</h2>
                       <span className={`shrink-0 px-2.5 py-0.5 rounded-full text-xs font-semibold ${badge.cls}`}>
                         {badge.text}
                       </span>
                     </div>
-                    <p className="text-xs text-[#5b6178] mb-3">
-                      Client: <span className="font-medium text-[#0f1530]">{item.gig?.postedBy}</span>
+                    <p className="text-xs text-slate-500 mb-3">
+                      Client: <span className="font-medium text-slate-700">{item.gig?.postedBy}</span>
                     </p>
-                    <p className="text-sm text-[#5b6178] mb-4 leading-relaxed">
+                    <p className="text-sm text-slate-600 mb-4 leading-relaxed">
                       {item.gig?.description}
                     </p>
                   </div>
 
-                  <div className="border-t border-[#e1e5f6] pt-4 space-y-2 text-sm">
+                  <div className="border-t border-slate-100 pt-4 space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-[#5b6178]">Gig Budget</span>
-                      <span className="font-semibold text-[#0f1530]">₹{item.gig?.budget}</span>
+                      <span className="text-slate-500">Gig Budget</span>
+                      <span className="font-semibold text-slate-800">₹{item.gig?.budget}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#5b6178]">Your Bid</span>
-                      <span className="font-semibold text-[#3050e0]">₹{item.price}</span>
+                      <span className="text-slate-500">Your Bid</span>
+                      <span className="font-semibold text-indigo-600">₹{item.price}</span>
                     </div>
-                    <p className="text-xs text-[#5b6178] pb-2">
-                      <span className="font-medium text-[#0f1530]">Pitch:</span> {item.message}
+                    <p className="text-xs text-slate-500 pb-2">
+                      <span className="font-medium text-slate-700">Pitch:</span> {item.message}
                     </p>
 
                     {item.status === "offered" && (
                       <div className="flex gap-2 pt-1">
                         <button
                           onClick={() => handleOfferResponse(item._id, "accept")}
-                          className="flex-1 bg-[#3050e0] hover:bg-[#2541c4] text-white font-semibold py-2 rounded-full text-xs transition"
+                          className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-xl text-xs transition"
                         >
                           Accept Offer
                         </button>
                         <button
                           onClick={() => handleOfferResponse(item._id, "decline")}
-                          className="flex-1 bg-[#eef1ff] hover:bg-slate-200 text-[#0f1530] font-semibold py-2 rounded-full text-xs transition"
+                          className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2 rounded-xl text-xs transition"
                         >
                           Decline
                         </button>
@@ -222,7 +222,7 @@ export default function MyBids() {
                           setDeliverableUrl("");
                           setDeliverableNote("");
                         }}
-                        className="w-full bg-[#3050e0] hover:bg-[#2541c4] text-white font-semibold py-2.5 rounded-full text-xs transition"
+                        className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-xl text-xs transition"
                       >
                         Submit Deliverable
                       </button>
@@ -235,7 +235,7 @@ export default function MyBids() {
                           setRating(5);
                           setComment("");
                         }}
-                        className="w-full bg-[#ffd24a] hover:bg-amber-400 text-[#3a2b00] font-semibold py-2.5 rounded-full text-xs transition"
+                        className="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2 rounded-xl text-xs transition"
                       >
                         Leave Client Review
                       </button>
